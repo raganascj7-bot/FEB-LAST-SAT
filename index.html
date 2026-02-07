@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub Store - Your Tech Shopping Destination</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/vapor/bootstrap.min.css">
+
+    <style>
+        /* Custom tweak to make the images look uniform like your reference image */
+        .card-img-top {
+            height: 320px;
+            object-fit: cover;
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: inset 0 0 20px #ff70ce(19, 231, 206, 0.882); /* Interior glow */
+        }
+
+        .card:hover {
+            border-color: #ff70ce;
+            box-shadow: 0 0 30px #ff70ce;
+            transition: 0.3s ease;
+        }
+
+        .card-img-top:hover {
+            border-color: #ff70ce;
+            box-shadow: 0 0 50px #ff70ce;
+            transition: 0.3s ease;
+        } 
+
+        .category-card:hover {
+            border-color: #32fbe2 !important;
+            transition: 0.5s;
+        }
+
+        /* Newsletter and Footer Styling */
+        .newsletter-section {
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(26, 0, 51, 0.5) 100%);
+            border: 1px solid #ff70ce; /* Pink neon border for contrast */
+            box-shadow: 0 0 15px rgba(255, 112, 206, 0.2);
+        }
+
+        .newsletter-section:hover {
+            border-color: #ff70ce;
+            box-shadow: 0 0 30px #ff70ce;
+            transition: 0.3s ease;
+        }
+
+        .footer-link {
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-link:hover {
+            color: #32fbe2 !important;
+            text-shadow: 0 0 5px #32fbe2;
+        }
+
+        .social-icons a {
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-right: 15px;
+        }
+
+        /* This ensures the border is always visible and glowing */
+        .category-box {
+            border: 2px solid #32fbe2 !important; /* Cyan Glow */
+            box-shadow: 0 0 10px rgba(50, 251, 226, 0.3);
+            background: rgba(20, 0, 40, 0.6);
+            border-radius: 8px;
+            overflow: hidden; /* CRITICAL: This keeps the image inside the border */
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .category-box:hover {
+            box-shadow: 0 0 20px #32fbe2;
+            transform: translateY(-5px);
+        }
+
+        /* This makes the image fit perfectly without distorting */
+        .category-img-container {
+            width: 100%;
+            height: 150px; /* Adjust height to your liking */
+            border-bottom: 1px solid #32fbe2; /* Optional: separates image from text */
+        }
+
+        .category-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Fits the image perfectly into the box */
+            object-position: center;
+        }
+
+        /* Unified Category Design */
+        .category-card {
+            border: 2px solid #32fbe2 !important; /* Cyan primary border */
+            background: rgba(20, 0, 40, 0.7);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            height: 100%; /* Ensures all boxes are the same height */
+        }
+
+        /* Alternate colors (Every second box becomes Pink) */
+        .col:nth-child(even) .category-card {
+            border-color: #32fbe2 !important;
+        }
+
+        /* The Image Frame (The Offset) */
+        .cat-img-frame {
+            padding: 12px; /* This creates the 'offset' look */
+            height: 180px; /* Fixed height for all images */
+            width: 100%;
+        }
+
+        .cat-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #000;
+    
+        /* ADD THESE LINES */
+            border: 1px solid rgba(50, 251, 226, 0.5); /* Semi-transparent Cyan border */
+            padding: 5px; /* Creates a tiny gap between the border and the image */
+            box-shadow: inset 0 0 10px rgba(50, 251, 226, 0.2); /* Interior glow */
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px #32fbe2;
+        }
+
+        .category-card:hover .cat-img-frame img {
+            border-color: #32fbe2;
+            box-shadow: 0 0 15px rgba(50, 251, 226, 0.5);
+            transition: 0.3s ease;
+        }
+
+        .col:nth-child(even) .category-card:hover {
+            box-shadow: 0 0 15px #32fbe2;
+        }
+
+        /* This targets the container holding your stars and numbers */
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 5px; /* Space between the last star and the number */
+            white-space: nowrap; /* Forces the number to stay on the same line as stars */
+        }
+
+        /* Center the price and rating, and increase their size */
+.product-stats-center {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.price-large {
+    font-size: 1.3rem; /* Adjust as needed */
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stars-large {
+    font-size: 1rem;
+    color: #ffc107; /* Bootstrap warning gold */
+    display: inline-block;
+}
+
+.rating-number-large {
+    font-size: 1rem;
+    color: #ff70ce; /* Matching your pink neon theme */
+    margin-left: 5px;
+}
+
+/* Maintain the "Add to Cart" button's full-width appearance at the bottom */
+.btn-cart-full {
+    width: 100%;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-info" href="#">TechHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control form-control-sm me-2 bg-dark text-white border-primary" type="search" placeholder="Search...">
+                </form>
+                <div class="navbar-nav">
+                    <a class="nav-link" href="#">🛒 <span class="badge rounded-pill bg-info">0</span></a>
+                    <a class="nav-link" href="#">👤 Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+
+        <section class="py-5 text-center bg-black border-bottom border-primary">
+            <div class="container py-lg-5">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-2 fw-bold text-white">Welcome to <span class="text-info">TechHub Store</span></h1>
+                        <p class="lead text-primary mb-4">Discover the Latest Tech Innovations</p>
+                        <a href="#featured-products" class="btn btn-lg btn-outline-info px-5">SHOP NOW</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+    <h2 class="text-center text-info mb-4 text-uppercase">Shop by Category</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+        
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="laptop.png" alt="Laptops">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Laptops & Computers</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="phone.png" alt="Phones">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Smartphones & Tablets</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="audio.png" alt="Audio">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Audio & Headphones</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="gaming.png" alt="Gaming">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Gaming</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="camera.png" alt="Cameras">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Cameras & Photography</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="category-card">
+                <div class="cat-img-frame">
+                    <img src="gear.png" alt="Gear">
+                </div>
+                <p class="text-center small text-info pb-2 mb-0">Accessories & More</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <section id="featured-products" class="container py-5">
+            <h2 class="text-uppercase mb-4 border-start border-info ps-3">Featured Products</h2>
+            <div class="row g-4">
+                
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="headphone.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Wireless Headphones Pro</h5>
+                                <p class="card-text small text-secondary">Premium noise-cancelling wireless tech</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$229.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐½</span>
+                                            <span class="rating-number-large">(4.5)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="tv.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Ultra HD Smart TV 55"</h5>
+                                <p class="card-text small text-secondary">4K resolution with HDR support</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$799.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐⭐</span>
+                                            <span class="rating-number-large">(4.8)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="laptop elite.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Gaming Laptop Elite</h5>
+                                <p class="card-text small text-secondary">High-performance laptop for gaming enthusiasts</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$1,499.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐⭐</span>
+                                            <span class="rating-number-large">(4.7)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="smartphone.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Smartphone X Pro</h5>
+                                <p class="card-text small text-secondary">Latest flagship smartphone with triple camera</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$999.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐½</span>
+                                            <span class="rating-number-large">(4.6)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="Apple watch.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Smart Watch Ultra</h5>
+                                <p class="card-text small text-secondary">Health tracking and GPS with long battery life</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$399.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐½</span>
+                                            <span class="rating-number-large">(4.4)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="earbuds.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">ANC Earbuds</h5>
+                                <p class="card-text small text-secondary">Crystal clear sound with active noise cancellation</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$149.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐</span>
+                                            <span class="rating-number-large">(4.2)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="tablet.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">Tablet Pro 12</h5>
+                                <p class="card-text small text-secondary">Powerful tablet for creative professionals</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$899.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐⭐</span>
+                                            <span class="rating-number-large">(4.9)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card h-100 bg-dark border-secondary">
+                        <img src="RGB Gaming Board.jfif" class="card-img-top" alt="Product">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-info">RGB Gaming Keyboard</h5>
+                                <p class="card-text small text-secondary">Tactile mechanical switches with customizable lighting</p>
+            
+                                    <div class="product-stats-center mt-auto">
+                                        <span class="price-large text-white">$129.99</span>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <span class="stars-large">⭐⭐⭐⭐½</span>
+                                            <span class="rating-number-large">(4.6)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-cart-full">Add to Cart</button>
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <section class="container my-5">
+    <div class="newsletter-section p-5 rounded-3 text-center">
+        <h2 class="text-info text-uppercase mb-2">Stay Updated</h2>
+        <p class="text-white-50 mb-4">Subscribe to our newsletter for exclusive deals and updates.</p>
+        
+        <form class="row g-2 justify-content-center">
+            <div class="col-12 col-md-5">
+                <input type="email" class="form-control bg-dark border-primary text-white" placeholder="Enter your email address">
+            </div>
+            <div class="col-12 col-md-auto">
+                <button type="submit" class="btn btn-primary px-4">SUBSCRIBE</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<footer class="bg-dark pt-5 pb-3 border-top border-primary mt-auto">
+    <div class="container">
+        <div class="row g-4">
+            
+            <div class="col-12 col-lg-4">
+                <h5 class="text-info fw-bold mb-3">About Us</h5>
+                <p class="small text-secondary pe-lg-5">
+                    TechHub Store is your one-stop shop for the latest technology and gadgets. 
+                    We provide high-quality products from top brands.
+                </p>
+                <div class="social-icons mt-3">
+                    <a href="#" class="text-primary footer-link">FB</a>
+                    <a href="#" class="text-primary footer-link">TW</a>
+                    <a href="#" class="text-primary footer-link">IG</a>
+                    <a href="#" class="text-primary footer-link">LI</a>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <h5 class="text-info fw-bold mb-3">Customer Service</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="text-secondary footer-link">FAQ</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary footer-link">Shipping Info</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary footer-link">Returns</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <h5 class="text-info fw-bold mb-3">Contact Information</h5>
+                <address class="small text-secondary">
+                    <p class="mb-1">123 Tech Street, Digital City, DC 12345</p>
+                    <p class="mb-1">Phone: +1 (555) 123-4567</p>
+                    <p class="mb-0">Email: <span class="text-primary">support@techhubstore.com</span></p>
+                </address>
+            </div>
+
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="text-center">
+            <p class="small text-muted mb-0">&copy; 2026 TechHub Store. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
